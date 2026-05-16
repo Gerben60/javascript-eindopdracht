@@ -1,0 +1,572 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* Updated selector to include .halls-section for consistent styling */
+.controls-section, .ingredient-shelf-section, .pot-shelf-section, .mixed-pot-shelf-section, .halls-section {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.input-group, .color-input-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input[type="number"], select, button {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: calc(100% - 18px); /* Adjust for padding and border */
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+/* Specific styling for general buttons (like create ingredient/pot) */
+button {
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.color-inputs input {
+    width: calc(33% - 10px); /* For RGB/HSL inputs */
+    display: inline-block;
+    margin-right: 5px;
+}
+
+.color-type-selector label {
+    display: inline-block;
+    margin-right: 15px;
+    font-weight: normal;
+}
+
+/* Algemene styling voor planken (ingredient, pot, en mixed pot) */
+.ingredient-shelf,
+.pot-shelf,
+#mixedPotShelf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+    min-height: 100px; /* Zorgt dat de plank zichtbaar is, zelfs leeg */
+    align-items: flex-start; /* Zorgt ervoor dat items bovenaan beginnen */
+}
+
+
+/* Ingredient Styling */
+.ingredient {
+    width: 80px;
+    height: 80px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.7em;
+    text-align: center;
+    color: white; /* Default text color, will be adjusted for visibility */
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* For better text readability on various colors */
+    cursor: grab;
+    transition: transform 0.1s ease-in-out;
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
+    overflow: hidden; /* To ensure structure effects stay within bounds */
+    position: relative; /* For pseudo-elements */
+}
+
+.ingredient:active {
+    cursor: grabbing;
+    transform: scale(0.95);
+}
+
+.ingredient-info {
+    position: absolute;
+    bottom: 5px;
+    left: 5px;
+    right: 5px;
+    font-size: 0.6em;
+    background-color: rgba(0,0,0,0.3);
+    padding: 2px;
+    border-radius: 3px;
+    line-height: 1.2;
+}
+
+/* Structure Visuals (No Images!) */
+
+/* Glad */
+
+/* Korrelig */
+.ingredient.korrelig::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.3) 1px, transparent 1px);
+    background-size: 4px 4px; /* Kleine, fijne korrels */
+    pointer-events: none; /* Allows clicks/drags to pass through */
+}
+
+/* Grof Korrelig */
+.ingredient.grof-korrelig::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.4) 2px, transparent 2px);
+    background-size: 8px 8px; /* Grotere, minder fijne korrels */
+    pointer-events: none;
+}
+
+/* Slijmerig */
+.ingredient.slijmerig {
+    border-radius: 50% 30% 60% 40% / 40% 60% 30% 50%; /* Onregelmatige, organische vorm */
+    filter: blur(0.5px) drop-shadow(0 0 5px rgba(0,0,0,0.3)); /* Lichte onscherpte en schaduw voor 'nat' effect */
+    /* Gebruik pseudo-element voor glans/highlight indien gewenst */
+}
+.ingredient.slijmerig::after {
+    content: '';
+    position: absolute;
+    top: 10%;
+    left: 10%;
+    width: 40%;
+    height: 40%;
+    background: radial-gradient(circle at top left, rgba(255, 255, 255, 0.6), transparent);
+    border-radius: 50%;
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+
+/* Pot Styling */
+.pot {
+    width: 100px; /* Vaste breedte voor de pot */
+    height: 120px; /* Vaste hoogte voor de pot */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end; /* Inhoud onderin de pot */
+    background-color: transparent; /* Transparant, de onderdelen bepalen de kleur */
+    position: relative;
+    box-sizing: border-box;
+}
+
+.pot-top {
+    width: 80px;
+    height: 10px;
+    background-color: #aaa;
+    border-radius: 5px 5px 0 0;
+    position: absolute;
+    top: 5px; /* Lichte offset voor de bovenkant */
+}
+
+.pot-body {
+    width: 90px;
+    height: 100px;
+    background-color: rgba(200, 200, 200, 0.7); /* Lichtgrijze, semi-transparante pot */
+    border: 2px solid #999;
+    border-radius: 0 0 15px 15px; /* Afronding aan de onderkant */
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end; /* Inhoud onderin de pot */
+    overflow: hidden; /* Zorg dat de inhoud binnen de pot blijft */
+}
+
+.pot-bottom {
+    width: 70px;
+    height: 5px;
+    background-color: #888;
+    border-radius: 0 0 10px 10px;
+    position: absolute;
+    bottom: 0;
+}
+
+.pot-label {
+    position: absolute;
+    top: 5px;
+    font-size: 0.7em;
+    color: #555;
+}
+
+.pot-contents {
+    display: flex;
+    flex-direction: column-reverse; /* Nieuwste ingrediënt bovenop */
+    width: 100%;
+    height: 70%; /* Ruimte voor ingrediënten binnen de pot-body */
+    padding: 5px;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 2px; /* Kleine ruimte tussen de ingrediënt-thumbnails */
+}
+
+.ingredient-thumb {
+    width: 80%; /* Breedte van de thumbnail in de pot */
+    height: 15px; /* Hoogte van de thumbnail */
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 3px;
+}
+
+/* Visuele feedback voor drag & drop */
+.pot-body.drag-over {
+    border: 2px dashed #007bff; /* Blauwe stippellijn rond de pot als eroverheen wordt gesleept */
+    background-color: rgba(0, 123, 255, 0.1); /* Lichte blauwe achtergrond */
+}
+
+.ingredient.dragging, .pot.dragging { /* Ook voor potten toevoegen */
+    opacity: 0.5; /* Maak het slepende item semi-transparant */
+}
+
+/* Mengstations sectie (oude, nu vervangen door .halls-section) */
+/* .mixing-stations-section {
+    margin-top: 30px;
+} */ /* Removed as .halls-section replaces it */
+
+
+/* --- Nieuwe stijlen voor Hallen en Machines --- */
+
+.halls-section { /* Nieuwe container voor hallen */
+    margin-top: 30px;
+}
+
+#hall-selector {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+#hall-selector button {
+    padding: 10px 15px;
+    margin: 0 5px; /* Adjust margin for spacing between buttons */
+    border: 1px solid #007bff;
+    border-radius: 5px;
+    background-color: #eaf6ff;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 1em;
+    transition: background-color 0.2s, color 0.2s;
+    width: auto; /* Override default 100% width for buttons */
+    box-sizing: content-box; /* Reset to default box-sizing for buttons in this context */
+}
+
+#hall-selector button.active {
+    background-color: #007bff;
+    color: white;
+}
+
+.mixing-hall {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px dashed #a3a3a3;
+    border-radius: 5px;
+    background-color: #e8e8e8;
+    min-height: 250px; /* Zorg voor voldoende hoogte voor machines */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centreer inhoud in de hal */
+}
+
+.mixing-hall h3 {
+    text-align: center;
+    margin-top: 0;
+    color: #333;
+    width: 100%; /* Ensure heading takes full width */
+}
+
+.mixing-hall button { /* Stijl voor "Maak Mengmachine Aan" knoppen binnen de hal */
+    display: block;
+    margin: 15px auto 0;
+    padding: 10px 20px;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9em;
+    width: auto; /* Override default 100% width for buttons */
+}
+.mixing-hall button:hover {
+    background-color: #218838;
+}
+
+
+.machine-shelf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    min-height: 120px; /* Zorg voor ruimte */
+    padding: 10px;
+    background-color: #d8d8d8;
+    border-radius: 5px;
+    justify-content: center; /* Centreer machines */
+    align-items: flex-start;
+    width: 100%; /* Neem de volledige breedte van de hal in */
+}
+
+.mixing-machine {
+    width: 200px;
+    height: 180px;
+    border: 2px solid #5cb85c;
+    border-radius: 10px;
+    background-color: #f0fff0;
+    padding: 10px;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    position: relative; /* Voor positionering van gedropte pot */
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.mixing-machine h3 {
+    margin: 0 0 5px 0;
+    color: #2e8b57;
+    font-size: 1.1em;
+}
+
+.mixing-machine p {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.mixing-zone {
+    width: 90%;
+    height: 80px; /* Voldoende ruimte voor de pot */
+    border: 2px dashed #9bc89b;
+    border-radius: 8px;
+    background-color: #e0ffe0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden; /* Zorg dat de pot netjes binnen de zone blijft */
+}
+
+.mixing-zone.drag-over-station {
+    border-color: #007bff;
+    background-color: #cceeff;
+}
+
+.mixing-zone .pot { /* Stijl voor pot binnen mixing-zone */
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px; /* Maak pot kleiner in machine */
+    height: 60px;
+    box-shadow: none; /* Verwijder schaduw voor strakker uiterlijk */
+}
+
+.mixing-zone .status-message {
+    font-weight: bold;
+    color: #444;
+    font-size: 0.85em;
+    margin-bottom: 5px;
+    z-index: 10; /* Zorg dat de tekst boven de laadbalk ligt */
+}
+
+.loading-bar-container {
+    width: 80%;
+    height: 8px;
+    background-color: #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 5px;
+    display: none; /* Standaard verborgen */
+    z-index: 9;
+}
+
+.loading-bar {
+    height: 100%;
+    width: 0%;
+    background-color: #007bff; /* Blauwe voortgangsbalk */
+    border-radius: 4px;
+    transition: width linear; /* Smooth overgang wordt via JS gezet */
+}
+
+/* Stijlen voor pot tijdens en na mengen */
+.pot.mixing {
+    opacity: 0.7;
+    border: 2px dashed #ffc107; /* Gele rand tijdens mengen */
+    cursor: not-allowed;
+}
+
+.pot.mixed .pot-body {
+    /* De achtergrondkleur wordt via JS ingesteld */
+    border-color: #28a745; /* Groene rand na mengen */
+}
+.pot.mixed .pot-contents {
+    display: none; /* Verberg de thumbnails van de losse ingrediënten */
+}
+
+.pot.mixed .pot-label {
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+
+/* Sectie voor gemixte potten (de nieuwe plank) */
+.mixed-pot-shelf-section {
+    margin-top: 30px;
+}
+
+/* Toevoegingen voor Kleurentest Pagina */
+
+.color-test-section {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.color-test-section p {
+    margin-bottom: 15px;
+    color: #666;
+}
+
+#resetPaletteBtn {
+    background-color: #dc3545; /* Rood voor reset */
+    margin-bottom: 20px;
+    width: auto; /* Zodat de knop niet 100% breed is */
+    padding: 10px 20px;
+    display: inline-block; /* Maak het een inline-block element */
+}
+
+#resetPaletteBtn:hover {
+    background-color: #c82333;
+}
+
+.test-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr); /* 6 kolommen */
+    grid-template-rows: repeat(4, 1fr); /* 4 rijen */
+    gap: 5px; /* Ruimte tussen de vierkantjes */
+    width: 100%;
+    max-width: 600px; /* Maximale breedte van het grid */
+    margin: 0 auto; /* Centreer het grid */
+    border: 1px solid #ccc;
+    padding: 10px;
+    background-color: #eee;
+    border-radius: 5px;
+}
+
+.grid-square {
+    width: 100%; /* Maak vierkantjes flexibel in breedte */
+    padding-bottom: 100%; /* Behoud aspect ratio 1:1 voor vierkantjes */
+    background-color: #f0f0f0; /* Standaard lege kleur */
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s;
+    position: relative; /* Voor triadische kleuren popup later */
+}
+
+.grid-square:hover {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+/* Visuele indicatie voor de geselecteerde pot */
+.pot.selected-palette {
+    border: 3px solid #ffc107; /* Gele rand */
+    box-shadow: 0 0 15px rgba(255, 193, 7, 0.5);
+    transform: scale(1.05);
+    transition: all 0.2s ease-in-out;
+}
+
+/* Styling voor de niet-blokkerende melding */
+#app-message-box {
+    /* Style properties are set directly via JavaScript for dynamic changes */
+}
+
+/* style.css - Toevoegingen voor Triadic Kleuren Popup */
+
+.triadic-popup {
+    position: fixed; /* Belangrijk: fixed position om boven scroll te blijven */
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    padding: 15px;
+    z-index: 1000; /* Zorg dat het boven andere elementen ligt, inclusief message box */
+    opacity: 0; /* Standaard onzichtbaar, fade-in met JS */
+    transition: opacity 0.2s ease-in-out;
+    max-width: 250px; /* Max breedte voor de popup */
+    font-family: Arial, sans-serif;
+    font-size: 0.9em;
+    color: #333;
+    text-align: left;
+}
+
+.triadic-popup .popup-title {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+    color: #007bff;
+}
+
+.triadic-popup .color-details {
+    margin-bottom: 10px;
+}
+
+.triadic-popup .color-details h4 {
+    margin: 5px 0;
+    font-size: 1em;
+    color: #555;
+}
+
+.triadic-popup .color-swatch-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.triadic-popup .color-swatch {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    flex-shrink: 0; /* Voorkom verkleinen */
+}
+
+.triadic-popup .color-values {
+    font-size: 0.85em;
+    line-height: 1.4;
+    color: #666;
+}
+
+
